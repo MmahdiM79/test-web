@@ -1,0 +1,148 @@
+/* ─────────────────────────────────────────────
+   Tokens
+   ───────────────────────────────────────────── */
+:root {
+  --orange: #f7990f;
+  --ink: #1d1a16;
+  --ivory: #faf7ec;
+  --cool: #f1f5f6;
+  --navy: #0f3f87;
+  --navy-deep: #0b2f66;
+  --mint: #8de2d2;
+  --green: #1fb79a;
+  --teal: #004161;
+  --teal-deep: #062f44;
+  --beige: #faebc8;
+  --cream: #fff5df;
+  --kraft: #efe6d6;
+  --mustard: #efa325;
+  --charcoal: #414042;
+
+  --font: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-fa: "Vazirmatn", "Iran Sans", Tahoma, sans-serif;
+
+  /* Sizes follow the shorter screen side so ultrawide monitors don't inflate type. */
+  --u: min(1vw, 1.6svh);
+  --gutter: clamp(1.25rem, 4.5vw, 6rem);
+  --bar: 3.5rem;
+  --fs-small: clamp(.8rem, .74rem + .2vw, 1rem);
+  --fs-body: clamp(1rem, .94rem + .25vw, 1.3rem);
+  --fs-lede: clamp(1.4rem, 1rem + 2.1 * var(--u), 3.3rem);
+  --fs-h3: clamp(1.25rem, .9rem + 1.4 * var(--u), 2.4rem);
+  --fs-h2: clamp(2.3rem, 1rem + 5.2 * var(--u), 7.5rem);
+  --fs-display: clamp(3.6rem, 1rem + 11 * var(--u), 18rem);
+  --k: 1;
+  --radius: clamp(.75rem, 1.4 * var(--u), 1.75rem);
+}
+
+@media (max-width: 700px) {
+  :root { --k: .78; --bar: 3.25rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-optical-sizing: auto;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: var(--fs-h2); font-variation-settings: "wdth" 85; letter-spacing: -.035em; }
+h3 { font-size: var(--fs-h3); letter-spacing: -.015em; }
+p { text-wrap: pretty; }
+
+.kicker { font-size: var(--fs-small); font-weight: 600; letter-spacing: .01em; opacity: .72; margin-block-end: .9em; }
+.lede { font-size: var(--fs-lede); line-height: 1.22; font-weight: 500; letter-spacing: -.015em; max-width: 30ch; }
+.meta { font-size: var(--fs-small); opacity: .66; }
+.recap { font-size: var(--fs-body); max-width: 46ch; opacity: .8; }
+
+/* ─────────────────────────────────────────────
+   Top bar
+   ───────────────────────────────────────────── */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: calc(var(--bar) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: color .5s ease;
+}
+.bar[data-tone="light"] { color: #fff8ea; }
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, currentColor 0%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(#000 55%, transparent);
+  opacity: var(--bar-glass, 0);
+  transition: opacity .4s ease;
+}
+.bar a { text-decoration: none; padding: .6rem .2rem; }
+.bar-name { font-weight: 750; letter-spacing: -.01em; }
+.bar nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); }
+.bar nav a { opacity: .78; transition: opacity .2s; }
+.bar nav a:hover { opacity: 1; }
+.bar-progress {
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  height: 2px;
+  background: currentColor;
+  opacity: .5;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+}
+
+/* ─────────────────────────────────────────────
+   Scroll mechanics
+   A scene is tall; its stage sticks for (len × k) screens.
+   ───────────────────────────────────────────── */
+.scene { position: relative; }
+.js .scene { height: calc((var(--len, 1) * var(--k) + 1) * 100vh); }
+@supports (height: 100svh) {
+  .js .scene { height: calc((var(--len, 1) * var(--k) + 1) * 100svh); }
+}
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.js .stage { position: sticky; top: 0; }
+.js [data-anim] { will-change: transform, opacity; }
+
+.block { position: relative; padding: calc(var(--bar) + clamp(4rem, 12svh, 12rem)) var(--gutter) clamp(4rem, 14svh, 12rem); }
+
+/* Word reveal (Apple-style lit text) */
+.w { opacity: var(--o, 1); transition: opacity .12s linear; }
+.js [data-flow="words"] .w { --o: .16; }
+
+/* Reduced motion: everything rests at its finished frame, no pinning. */
+@media (prefers-reduced-motion: reduce) {
+  .js .scene { height: auto; }
+  .js .stage { position: relative; min-height: 100svh; }
+  .js [data-flow="words"] .w { --o: 1; }
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+}
