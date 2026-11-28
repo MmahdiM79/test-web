@@ -291,7 +291,8 @@
 }
 .car-near {
   width: 38.07%; bottom: -1.1%;
-  transform: translate3d(calc((-1.15 + var(--t, 0) * 3.95) * 100%), 0, 0) scale(calc(1.05 - var(--t, 0) * .11));
+  /* Follows the near lane toward the vanishing point: rises and shrinks as it pulls away. */
+  transform: translate3d(calc((-1.15 + var(--t, 0) * 3.95) * 100%), calc(var(--t, 0) * -50%), 0) scale(calc(1.05 - var(--t, 0) * .45));
 }
 
 /* ═════════════ Aroma palette ═════════════ */
