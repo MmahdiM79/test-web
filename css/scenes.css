@@ -290,7 +290,7 @@
   transform: translate3d(calc((-1.15 + var(--t, 0) * 7.9) * 100%), calc((.11 - var(--t, 0) * .23) * 100%), 0) scale(calc(1.12 - var(--t, 0) * .18));
 }
 .car-near {
-  width: 38.07%; bottom: -2.9%;
+  width: 36.5%; bottom: -7.56%; margin-left: .56%;
   /* Follows the near lane toward the vanishing point: rises and shrinks as it pulls away. */
   transform: translate3d(calc((-1.15 + var(--t, 0) * 3.95) * 100%), calc(var(--t, 0) * -50%), 0) scale(calc(1.05 - var(--t, 0) * .45));
 }
