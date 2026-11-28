@@ -72,12 +72,32 @@
 .cover-role { grid-area: role; font-size: var(--fs-h3); font-weight: 600; line-height: 1.12; letter-spacing: -.015em; }
 .cover-caption { grid-area: caption; font-size: var(--fs-body); max-width: 30ch; margin-block-start: 1.2em; opacity: .8; }
 .cover-hint {
-  position: absolute; left: 50%; bottom: 2.2svh;
-  display: grid; justify-items: center; gap: .5rem;
-  font-size: .75rem; font-weight: 600; translate: -50% 0;
+  position: absolute; left: 50%; bottom: 3svh; z-index: 2;
+  display: grid; justify-items: center; gap: .55rem;
+  font-size: var(--fs-small); font-weight: 650; letter-spacing: .01em; translate: -50% 0;
 }
-.cover-hint span { width: 1px; height: 2.6rem; background: currentColor; transform-origin: top; animation: hint 2.2s cubic-bezier(.6,0,.3,1) infinite; }
-@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+/* A ring with an arrow that keeps dropping, and a soft pulse around it every few seconds. */
+.cover-hint i {
+  position: relative; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--ink); color: var(--cream); overflow: hidden;
+}
+.cover-hint i::before {
+  content: ""; width: .6rem; height: .6rem; margin-block-start: -.3rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  rotate: 45deg; animation: hint-drop 1.8s cubic-bezier(.5, 0, .3, 1) infinite;
+}
+.cover-hint b {
+  position: absolute; inset: 0 auto auto 50%; width: 3rem; height: 3rem; translate: -50% 0;
+  border-radius: 50%; border: 1.5px solid currentColor; pointer-events: none;
+  animation: hint-pulse 2.4s ease-out infinite;
+}
+@keyframes hint-drop {
+  0% { translate: 0 -1.6rem; opacity: 0; }
+  30%, 60% { translate: 0 0; opacity: 1; }
+  100% { translate: 0 1.6rem; opacity: 0; }
+}
+@keyframes hint-pulse { 0% { scale: 1; opacity: .55; } 70%, 100% { scale: 1.7; opacity: 0; } }
 
 /* Page-load sequence: the one orchestrated intro */
 .js .cover-name .line > span,
@@ -401,7 +421,8 @@
   .cover-copy { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto 1fr; grid-template-areas: "meta" "name" "role" "caption" "."; }
   .cover-meta { margin-block-end: 2svh; }
   .cover-caption { max-width: 24ch; font-size: var(--fs-small); }
-  .cover-hint { display: none; }
+  .cover-hint { left: var(--gutter); bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem); translate: none; justify-items: start; }
+  .cover-hint b { left: 1.5rem; }
 
   .profile-grid, .profile-facts { grid-template-columns: 1fr; grid-template-areas: "side" "main" "facts"; }
   /* Phone: photo + greeting stay pinned at the top (photo at 3:4) while the text scrolls underneath. */
@@ -479,6 +500,7 @@
 
 /* ═════════════ Ultrawide: 21:9 → 32:9 ═════════════ */
 @media (min-aspect-ratio: 2/1) {
+  .cover-hint { left: 30%; }
   :root { --gutter: clamp(2rem, 3vw, 9rem); }
 
   .cover-art { right: auto; left: 50%; translate: -42% 0; }
