@@ -8,22 +8,46 @@
   <title>Negar Meshkat — Portfolio 2026</title>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=3">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/scenes.css?v=3">
+  <link rel="stylesheet" href="css/fonts.css?v=4">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/scenes.css?v=4">
   <link rel="preload" as="image" href="assets/cover-figure.webp">
-  <script src="js/fold.js?v=3" defer></script>
-  <script src="js/engine.js?v=3" defer></script>
-  <script src="js/pose-ink.js?v=3" defer></script>
-  <script src="js/yarn.js?v=3" defer></script>
-  <script src="js/scenes.js?v=3" defer></script>
+  <script src="js/fold.js?v=4" defer></script>
+  <script src="js/engine.js?v=4" defer></script>
+  <script src="js/pose-ink.js?v=4" defer></script>
+  <script src="js/yarn.js?v=4" defer></script>
+  <script src="js/scenes.js?v=4" defer></script>
+  <script src="js/menu.js?v=4" defer></script>
 </head>
 <body>
   <header class="bar" data-tone="dark">
     <a class="bar-name" href="#top">Negar Meshkat</a>
     <nav aria-label="Sections">
       <a href="#profile">Profile</a>
-      <a href="#work">Work</a>
+      <div class="works">
+        <button class="works-toggle" type="button" aria-expanded="false" aria-controls="works-menu">Works<span class="works-caret" aria-hidden="true"></span></button>
+        <div class="works-menu" id="works-menu" hidden>
+          <div class="works-group">
+            <a class="works-project" href="#work" data-at=".27"><span class="works-num">01</span><span><strong>Dr. Tehrani</strong><small>Orthodontics identity, 2026</small></span></a>
+            <ul>
+              <li><a href="#tehrani-logo" data-at=".1">Logo &amp; color palette</a></li>
+              <li><a href="#tehrani-pattern" data-at=".45">Pattern</a></li>
+              <li><a href="#tehrani-apps">Brand applications</a></li>
+              <li><a href="#tehrani-type" data-at=".45">Brand typeface</a></li>
+            </ul>
+          </div>
+          <div class="works-group">
+            <a class="works-project" href="#aroma" data-at=".27"><span class="works-num">02</span><span><strong>Aroma Café</strong><small>Café brand, 2025–2026</small></span></a>
+            <ul>
+              <li><a href="#aroma-logo" data-at=".45">Logo design</a></li>
+              <li><a href="#aroma-billboard">Billboard</a></li>
+              <li><a href="#aroma-palette" data-at=".4">Color palette</a></li>
+              <li><a href="#aroma-illustration">Character illustration</a></li>
+              <li><a href="#aroma-packaging">Packaging</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
       <a href="#contact">Contact</a>
     </nav>
     <span class="bar-progress" aria-hidden="true"></span>
@@ -135,7 +159,7 @@
       </div>
     </section>
 
-    <section class="scene mark-scene" data-scene="tehraniMark" data-tone="dark" style="--len:2.8" aria-labelledby="t-tlogo">
+    <section class="scene mark-scene" id="tehrani-logo" data-scene="tehraniMark" data-tone="dark" style="--len:2.8" aria-labelledby="t-tlogo">
       <div class="stage">
         <div class="mark-titles">
           <h2 id="t-tlogo" class="t-a">Logo design</h2>
@@ -157,7 +181,7 @@
       </div>
     </section>
 
-    <section class="scene pattern-scene" data-scene="pattern" data-tone="dark" style="--len:1.9" aria-labelledby="t-pattern">
+    <section class="scene pattern-scene" id="tehrani-pattern" data-scene="pattern" data-tone="dark" style="--len:1.9" aria-labelledby="t-pattern">
       <div class="stage">
         <h2 id="t-pattern">Pattern</h2>
         <div class="pattern-grid" role="img" aria-label="A four-by-nine pattern of repeated and rotated shapes from the Dr. Tehrani monogram."></div>
@@ -165,7 +189,7 @@
       </div>
     </section>
 
-    <section class="scene apps-scene" data-scene="apps" data-tone="light" style="--len:2.6" aria-labelledby="t-apps">
+    <section class="scene apps-scene" id="tehrani-apps" data-scene="apps" data-tone="light" style="--len:2.6" aria-labelledby="t-apps">
       <div class="stage">
         <div class="apps-head">
           <p class="kicker">Dr. Tehrani</p>
@@ -181,7 +205,7 @@
       </div>
     </section>
 
-    <section class="scene type-scene" data-scene="type" data-tone="dark" style="--len:1.3" aria-labelledby="t-type">
+    <section class="scene type-scene" id="tehrani-type" data-scene="type" data-tone="dark" style="--len:1.3" aria-labelledby="t-type">
       <div class="stage">
         <h2 id="t-type" class="type-label">Brand typeface</h2>
         <p class="type-latin" data-chars>Designed for Confident Smiles</p>
@@ -225,7 +249,7 @@
       </div>
     </section>
 
-    <section class="scene alogo-scene" data-scene="aromaLogo" data-tone="light" style="--len:1.6" aria-labelledby="t-alogo">
+    <section class="scene alogo-scene" id="aroma-logo" data-scene="aromaLogo" data-tone="light" style="--len:1.6" aria-labelledby="t-alogo">
       <div class="stage">
         <h2 id="t-alogo">Logo design</h2>
         <figure class="alogo-lockups"><img src="assets/aroma-lockups.webp" width="900" height="240" alt="Persian and Latin versions of the white café wordmark on a dark teal background." decoding="async"></figure>
@@ -233,7 +257,7 @@
       </div>
     </section>
 
-    <section class="scene board-scene" data-scene="billboard" data-tone="light" style="--len:2.2">
+    <section class="scene board-scene" id="aroma-billboard" data-scene="billboard" data-tone="light" style="--len:2.2">
       <div class="stage">
         <figure class="board">
           <div class="board-in"><div class="board-zoom">
@@ -249,7 +273,7 @@
       </div>
     </section>
 
-    <section class="scene apal-scene" data-scene="aromaPalette" data-tone="dark" style="--len:1.8" aria-labelledby="t-apal">
+    <section class="scene apal-scene" id="aroma-palette" data-scene="aromaPalette" data-tone="dark" style="--len:1.8" aria-labelledby="t-apal">
       <div class="stage">
         <img class="apal-emitter" src="assets/aroma-wordmark.webp" width="1120" height="372" alt="" decoding="async">
         <h2 id="t-apal">Color palette</h2>
@@ -264,7 +288,7 @@
       </div>
     </section>
 
-    <section class="block illus" data-tone="dark" aria-labelledby="t-illus">
+    <section class="block illus" id="aroma-illustration" data-tone="dark" aria-labelledby="t-illus">
       <h2 id="t-illus">Character illustration style</h2>
       <div class="illus-grid">
         <figure class="illus-seated" data-flow="drift" data-speed="-0.08"><img src="assets/aroma-seated.webp" width="354" height="380" alt="The Aroma character seated with a coffee cup." loading="lazy" decoding="async"></figure>
@@ -304,7 +328,7 @@
       </div>
     </section>
 
-    <section class="scene pack-scene" data-scene="packHero" data-tone="dark" style="--len:1.5" aria-labelledby="t-pack">
+    <section class="scene pack-scene" id="aroma-packaging" data-scene="packHero" data-tone="dark" style="--len:1.5" aria-labelledby="t-pack">
       <div class="stage">
         <div class="pack-copy">
           <p class="kicker">Aroma Café</p>

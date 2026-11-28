@@ -1,0 +1,39 @@
+/* Works menu in the top bar + in-page jumps that land on a good frame of pinned scenes. */
+(() => {
+  const toggle = document.querySelector('.works-toggle');
+  const menu = document.getElementById('works-menu');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setOpen(open, focus) {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    if (open && focus) menu.querySelector('a')?.focus();
+  }
+
+  toggle.addEventListener('click', e => setOpen(menu.hidden, e.detail === 0));
+  document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.works')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
+  });
+
+  /* A pinned scene's top is often its empty first frame; data-at picks a point inside its scroll range. */
+  function targetY(el, at) {
+    const top = el.getBoundingClientRect().top + scrollY;
+    if (reduce.matches || !el.classList.contains('scene')) return top;
+    return top + Math.max(0, el.offsetHeight - innerHeight) * at;
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    e.preventDefault();
+    setOpen(false);
+    const y = targetY(el, parseFloat(a.dataset.at || '0'));
+    // Long jumps go straight there; scrubbing through every scene on the way would look like fast-forward.
+    const far = Math.abs(y - scrollY) > innerHeight * 2.5;
+    scrollTo({ top: y, behavior: far || reduce.matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+})();
