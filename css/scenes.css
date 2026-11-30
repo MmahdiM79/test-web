@@ -249,7 +249,9 @@
   grid-template-columns: repeat(9, 1fr);
   grid-template-rows: repeat(4, 1fr);
 }
-.tile { background: url("../assets/tehrani-pattern-hd.webp") 0 0 / 900% 400% no-repeat; }
+.tile { background: 0 0 / 900% 400% no-repeat; }
+/* The pattern sheet is fetched only once the scene is within the preload window (js/menu.js). */
+.is-near .tile { background-image: url("../assets/tehrani-pattern-hd.webp"); }
 .pattern-note { position: absolute; left: var(--gutter); bottom: 6svh; max-width: 40ch; }
 
 /* ═════════════ Applications ═════════════ */

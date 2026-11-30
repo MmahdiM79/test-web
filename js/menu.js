@@ -39,34 +39,37 @@
     window.goatcounter?.count?.({ path: 'jump: ' + a.getAttribute('href'), title: a.textContent.trim(), event: true });
   });
 
-  /* Lazy images inside pinned scenes can sit outside the viewport (slid sideways, clipped) until the
-     moment they animate in, so the browser would only start fetching them then. Once the cover has
-     loaded, warm the rest in page order, a few at a time, so they're ready before the visitor gets there. */
+  /* Rolling preload: keep the images of the section on screen and the next AHEAD sections loading,
+     and move that window forward as the visitor scrolls. Images further down wait until they're near.
+     (Native lazy loading alone isn't enough here: images in pinned scenes can sit off to the side or
+     in hidden containers until the moment they animate in.) */
+  const AHEAD = 3;
+  const sections = [...document.querySelectorAll('main > section')];
+  const started = new Set();
+  function preloadAhead() {
+    const mid = scrollY + innerHeight / 2;
+    let i = sections.findIndex(s => s.offsetTop + s.offsetHeight > mid);
+    if (i < 0) i = sections.length - 1;
+    // Only the window around where the visitor is: a jump from the menu doesn't load everything it skipped.
+    for (let k = i; k <= Math.min(sections.length - 1, i + AHEAD); k++) {
+      if (started.has(k)) continue;
+      started.add(k);
+      const sec = sections[k];
+      sec.classList.add('is-near'); // CSS backgrounds (the pattern sheet) key off this
+      sec.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+      sec.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+    }
+  }
   addEventListener('load', () => {
     document.documentElement.classList.add('is-loaded'); // lets late-only assets (the Persian font) start now
-    const queue = [...document.querySelectorAll('img[loading="lazy"]')];
-    const next = () => {
-      const img = queue.shift();
-      if (!img) return;
-      if (img.complete && img.naturalWidth) return next();
-      img.loading = 'eager';
-      img.addEventListener('load', next, { once: true });
-      img.addEventListener('error', next, { once: true });
-    };
-    for (let i = 0; i < 3; i++) next();
+    preloadAhead();
+    let queued = false;
+    addEventListener('scroll', () => {
+      if (queued || started.size === sections.length) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; preloadAhead(); });
+    }, { passive: true });
   }, { once: true });
-
-  /* The fold scene's source photos live in a hidden container, so native lazy loading would never
-     fetch them. Start them when the scene is within two screens, in case the queue above hasn't got there. */
-  const fold = document.querySelector('.package-fold-sequence');
-  if (fold && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (!entries.some(e => e.isIntersecting)) return;
-      io.disconnect();
-      fold.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
-    }, { rootMargin: '200% 0px' });
-    io.observe(fold);
-  }
 
   /* Opened straight on a section link (e.g. negarmeshkat.ir/#aroma): land where the menu would. */
   if (location.hash.length > 1) {
