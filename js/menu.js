@@ -39,6 +39,22 @@
     window.goatcounter?.count?.({ path: 'jump: ' + a.getAttribute('href'), title: a.textContent.trim(), event: true });
   });
 
+  /* Lazy images inside pinned scenes can sit outside the viewport (slid sideways, clipped) until the
+     moment they animate in, so the browser would only start fetching them then. Once the cover has
+     loaded, warm the rest in page order, a few at a time, so they're ready before the visitor gets there. */
+  addEventListener('load', () => {
+    const queue = [...document.querySelectorAll('img[loading="lazy"]')];
+    const next = () => {
+      const img = queue.shift();
+      if (!img) return;
+      if (img.complete && img.naturalWidth) return next();
+      img.loading = 'eager';
+      img.addEventListener('load', next, { once: true });
+      img.addEventListener('error', next, { once: true });
+    };
+    for (let i = 0; i < 3; i++) next();
+  }, { once: true });
+
   /* Opened straight on a section link (e.g. negarmeshkat.ir/#aroma): land where the menu would. */
   if (location.hash.length > 1) {
     const el = document.getElementById(location.hash.slice(1));
