@@ -43,6 +43,7 @@
      moment they animate in, so the browser would only start fetching them then. Once the cover has
      loaded, warm the rest in page order, a few at a time, so they're ready before the visitor gets there. */
   addEventListener('load', () => {
+    document.documentElement.classList.add('is-loaded'); // lets late-only assets (the Persian font) start now
     const queue = [...document.querySelectorAll('img[loading="lazy"]')];
     const next = () => {
       const img = queue.shift();
@@ -54,6 +55,18 @@
     };
     for (let i = 0; i < 3; i++) next();
   }, { once: true });
+
+  /* The fold scene's source photos live in a hidden container, so native lazy loading would never
+     fetch them. Start them when the scene is within two screens, in case the queue above hasn't got there. */
+  const fold = document.querySelector('.package-fold-sequence');
+  if (fold && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      fold.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+    }, { rootMargin: '200% 0px' });
+    io.observe(fold);
+  }
 
   /* Opened straight on a section link (e.g. negarmeshkat.ir/#aroma): land where the menu would. */
   if (location.hash.length > 1) {

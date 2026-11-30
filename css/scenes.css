@@ -276,7 +276,9 @@
 }
 .type-label { position: absolute; left: var(--gutter); top: calc(var(--bar) + 3svh); font-size: var(--fs-h3); }
 .type-latin { font-size: clamp(2.6rem, 1rem + 8 * var(--u), 13rem); font-weight: 700; line-height: .95; letter-spacing: -.035em; max-width: 14ch; }
-.type-farsi { font-family: var(--font-fa); font-size: clamp(1.5rem, .8rem + 3.4 * var(--u), 6rem); font-weight: 700; line-height: 1.4; color: var(--green); }
+/* The Persian font is fetched only after the page has loaded (this line is far down the page). */
+.is-loaded .type-farsi { font-family: var(--font-fa); }
+.type-farsi { font-size: clamp(1.5rem, .8rem + 3.4 * var(--u), 6rem); font-weight: 700; line-height: 1.4; color: var(--green); }
 .type-scene .brief { position: absolute; right: var(--gutter); bottom: 6svh; width: min(28rem, 40vw); }
 
 /* ═════════════ Aroma logo ═════════════ */
