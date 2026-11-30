@@ -35,5 +35,14 @@
     const far = Math.abs(y - scrollY) > innerHeight * 2.5;
     scrollTo({ top: y, behavior: far || reduce.matches ? 'auto' : 'smooth' });
     history.replaceState(null, '', a.getAttribute('href'));
+    // Visit stats: record in-page jumps (menu, nav) as events, e.g. "jump: #aroma".
+    window.goatcounter?.count?.({ path: 'jump: ' + a.getAttribute('href'), title: a.textContent.trim(), event: true });
   });
+
+  /* Opened straight on a section link (e.g. negarmeshkat.ir/#aroma): land where the menu would. */
+  if (location.hash.length > 1) {
+    const el = document.getElementById(location.hash.slice(1));
+    const link = document.querySelector(`a[href="${CSS.escape(location.hash)}"][data-at]`);
+    if (el) addEventListener('load', () => requestAnimationFrame(() => scrollTo(0, targetY(el, parseFloat(link?.dataset.at || '0')))), { once: true });
+  }
 })();
