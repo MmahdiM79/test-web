@@ -97,11 +97,17 @@
       const scale = M.lerp(1, s.ds, dockT) * (1.14 - .14 * appear);
       move(s.title, s.dx * dockT, s.dy * dockT + (1 - appear) * 30, scale, 0, appear);
 
+      // Bar text follows what is actually behind the bar: the wipe colour once it
+      // reaches the top corners, and the beige second wipe once it reaches the top.
+      let barOnWipe = w > .85;
       if (s.wipe2) {
         const b = M.inOut(M.seg(p, .3, .52));
+        if (b > .97) barOnWipe = false;
         css(s.wipe2, 'clip-path', `inset(${((1 - b) * 100).toFixed(2)}% 0 0 0)`);
         css(s.title, 'color', M.mixColor('fff8ea', '004161', M.seg(p, .36, .5)));
       }
+      const tone = barOnWipe ? 'light' : 'dark';
+      if (s.el.dataset.tone !== tone) s.el.dataset.tone = tone;
 
       const h = M.out(M.seg(p, .44, .8));
       css(s.heroIn, 'clip-path', `inset(${((1 - h) * 50).toFixed(2)}% ${((1 - h) * 22).toFixed(2)}% round ${(28 - 10 * h).toFixed(1)}px)`);

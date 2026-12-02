@@ -132,7 +132,8 @@
     const probe = y + 30;
     for (const t of toneCache) {
       if (probe >= t.top && probe < t.top + t.h) {
-        if (bar.dataset.tone !== t.tone) bar.dataset.tone = t.tone;
+        const tone = t.el.dataset.tone || t.tone;
+        if (bar.dataset.tone !== tone) bar.dataset.tone = tone;
         break;
       }
     }
