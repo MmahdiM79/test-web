@@ -87,7 +87,7 @@
   const sections = [...document.querySelectorAll('main > section')];
   let toneCache = [];
   function measureTones() {
-    toneCache = sections.map(el => ({ el, top: el.getBoundingClientRect().top + scrollY, h: el.offsetHeight, tone: el.dataset.tone || 'dark', block: el.classList.contains('block') }));
+    toneCache = sections.map(el => ({ el, top: el.getBoundingClientRect().top + scrollY, h: el.offsetHeight, tone: el.dataset.tone || 'dark' }));
   }
 
   function frame(now) {
@@ -133,7 +133,6 @@
     for (const t of toneCache) {
       if (probe >= t.top && probe < t.top + t.h) {
         if (bar.dataset.tone !== t.tone) bar.dataset.tone = t.tone;
-        css(bar, '--bar-glass', t.block ? '1' : '0');
         break;
       }
     }
