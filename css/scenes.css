@@ -504,15 +504,13 @@
 
 /* ═════════════ Ultrawide: 21:9 → 32:9 ═════════════ */
 @media (min-aspect-ratio: 2/1) {
-  .cover-hint { left: 30%; }
   :root { --gutter: clamp(2rem, 3vw, 9rem); }
 
-  .cover-art { right: auto; left: 50%; translate: -42% 0; }
+  /* Cover & contact: the 16:9 composition, kept in a centred 2:1 frame so wider screens just add margin. */
+  .cover, .contact { --frame: max(0px, (100vw - 200svh) / 2); }
+  .cover-art { right: var(--frame); }
   .cover-figure-in { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent 99%); mask-image: linear-gradient(90deg, #000 80%, transparent 99%); }
-  .cover-copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "meta ." ". ." "name ." "role caption"; column-gap: 50svh; }
-  .cover-name { max-width: 50%; }
-  .cover-caption { justify-self: end; align-self: end; text-align: end; max-width: 26ch; }
-  .contact-copy { grid-template-columns: minmax(0, 40%); }
+  .cover-copy, .contact-copy { inset-inline: calc(var(--frame) + 4.5 * min(1vw, 2svh)); }
 
   .profile-grid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.1fr) minmax(0, 1.2fr); grid-template-areas: "side main facts"; max-width: 220svh; }
   .profile-facts { grid-template-columns: 1fr; }
